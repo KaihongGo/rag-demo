@@ -1,0 +1,34 @@
+# Maven build outputs
+**/target/
+
+# Compiled classes and archives
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE project files
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+.factorypath
+.gradle/
+.vscode/
+
+# Build tooling
+out/
+bin/
+
+# Logs
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Local environment files
+.env
