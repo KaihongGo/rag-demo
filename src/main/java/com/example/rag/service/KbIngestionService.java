@@ -1,6 +1,7 @@
 package com.example.rag.service;
 
 import co.elastic.clients.elasticsearch.ElasticsearchClient;
+import com.example.rag.model.Document;
 import com.example.rag.model.KbMetadata;
 import com.example.rag.repository.KbMetadataRepository;
 import lombok.Data;
@@ -25,13 +26,6 @@ public class KbIngestionService {
 
     @org.springframework.beans.factory.annotation.Value("${rag.migration.threshold:100000}")
     private long migrationThreshold;
-
-    @Data
-    public static class Document {
-        private String id;
-        private String content;
-        private List<Double> vector;
-    }
 
     @Transactional
     public void ingestDocument(String kbId, Document doc) throws IOException {

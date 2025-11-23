@@ -1,5 +1,6 @@
 package com.example.rag;
 
+import com.example.rag.model.Document;
 import com.example.rag.service.KbIngestionService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -24,11 +25,12 @@ public class SimulationRunner implements CommandLineRunner {
         log.info("Created KB ID: {}", kbId);
 
         // Simulate ingestion
-        // We set the threshold to 10 in application.properties for this demo to trigger migration quickly
-        int docsToIngest = 15; 
+        // We set the threshold to 10 in application.properties for this demo to trigger
+        // migration quickly
+        int docsToIngest = 15;
 
         for (int i = 0; i < docsToIngest; i++) {
-            KbIngestionService.Document doc = new KbIngestionService.Document();
+            Document doc = new Document();
             doc.setId("doc-" + i);
             doc.setContent("This is document number " + i);
             doc.setVector(Collections.nCopies(128, 0.1)); // Dummy vector
